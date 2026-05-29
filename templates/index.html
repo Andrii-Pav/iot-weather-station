@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="5">
+    <title>Метеостанція</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; text-align: center; padding: 20px; }
+        .current-data { background: #007BFF; color: white; padding: 25px; border-radius: 15px; display: inline-block; margin-bottom: 25px; box-shadow: 0px 4px 10px rgba(0,0,0,0.2); }
+        .current-data h2 { margin: 0; font-size: 48px; }
+        .current-data p { margin: 10px 0 0 0; font-size: 20px; opacity: 0.9; }
+        table { margin: 0 auto; border-collapse: collapse; width: 80%; background: white; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); }
+        th, td { padding: 12px; border: 1px solid #ddd; }
+        th { background-color: #333; color: white; }
+        h1 { color: #333; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+    <h1>Показники метеостанції</h1>
+
+    {% if rows %}
+    <div class="current-data">
+        <h2>{{ rows[0][1] }} °C</h2>
+        <p>Актуальний тиск: {{ rows[0][2] }} mmHg</p>
+    </div>
+    {% endif %}
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Температура (°C)</th>
+            <th>Тиск (mmHg)</th>
+            <th>Час</th>
+        </tr>
+        {% for row in rows %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
